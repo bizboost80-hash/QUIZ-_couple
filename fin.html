@@ -1,0 +1,74 @@
+
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ton Résultat !</title>
+    <style>
+        body { font-family: sans-serif; background-color: #fff5f5; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding: 20px; text-align: center; }
+        .container { background: white; max-width: 500px; width: 100%; border-radius: 12px; padding: 30px; box-shadow: 0 8px 24px rgba(220,53,69,0.1); }
+        h1 { color: #9b2c2c; }
+        h3 { color: #e53e3e; }
+        p.desc { color: #4a5568; margin-bottom: 25px; line-height: 1.5; }
+        .share-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 25px; }
+        .share-btn { width: 45%; padding: 12px; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; font-size: 14px; }
+        .whatsapp { background: #25D366; }
+        .snapchat { background: #FFFC00; color: black; }
+        .facebook { background: #1877F2; }
+        .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .restart { width: 100%; padding: 15px; background: #718096; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .ad-banner { width: 100%; max-width: 500px; height: 60px; background: #edf2f7; display: flex; justify-content: center; align-items: center; border: 1px dashed #cbd5e0; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="ad-banner"><p><i>[Pub AdSense]</i></p></div>
+    <div class="container">
+        <h1>Votre Profil Amoureux :</h1>
+        <h3 id="profil-titre">Analyse en cours...</h3>
+        <p id="profil-desc" class="desc"></p>
+
+        <p style="font-weight: bold; color: #4a5568;">📢 Partage ton résultat :</p>
+        <div class="share-container">
+            <a id="wa" href="#" target="_blank" class="share-btn whatsapp">WhatsApp</a>
+            <a id="snap" href="#" target="_blank" class="share-btn snapchat">Snapchat</a>
+            <a id="fb" href="#" target="_blank" class="share-btn facebook">Facebook</a>
+            <button class="share-btn instagram" onclick="partagerInsta()">Instagram</button>
+        </div>
+        <button class="restart" onclick="window.location.href='index.html'">Refaire le Test</button>
+    </div>
+
+    <script>
+        const score = parseInt(localStorage.getItem('scoreQuiz') || '0');
+        let titre = "", desc = "";
+
+        if (score >= 10) {
+            titre = "Le Partenaire Idéal ❤️";
+            desc = "Vous êtes à l'écoute, mature et cherchez le dialogue. Vos proches ont de la chance !";
+        } else if (score >= 5) {
+            titre = "Le Partenaire Passionné 🔥";
+            desc = "Vous aimez intensément, mais les émotions prennent parfois le dessus. Un peu de patience rendra votre relation parfaite.";
+        } else {
+            titre = "Le Partenaire Indépendant 🏔️";
+            desc = "Vous fuyez les conflits et tenez à votre liberté. Ouvrir votre cœur solidifiera votre relation.";
+        }
+
+        document.getElementById('profil-titre').innerText = titre;
+        document.getElementById('profil-desc').innerText = desc;
+
+        const url = window.location.href;
+        const msg = `Je suis "${titre}" ! Fais le Test de Couple ici : ${url}`;
+
+        document.getElementById("wa").href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+        document.getElementById("snap").href = `https://www.snapchat.com/scan?attachmentUrl=${encodeURIComponent(url)}`;
+        document.getElementById("fb").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+
+        function partagerInsta() {
+            navigator.clipboard.writeText(msg).then(() => {
+                alert("Texte copié ! Ouvre Instagram et colle-le dans ta Story.");
+                window.location.href = "instagram://camera";
+            }).catch(() => alert("Impossible de copier automatiquement."));
+        }
+    </script>
+</body>
+</html>

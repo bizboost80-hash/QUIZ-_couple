@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head> 
+    <meta name="description" content="Faites le test de couple ultime en 5 questions psychologiques. Découvrez instantanément votre profil amoureux et la dynamique de votre relation !">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Couple</title>
+    <style>
+        body { font-family: sans-serif; background-color: #fff5f5; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; text-align: center; }
+        .container { background: white; max-width: 500px; width: 100%; border-radius: 12px; padding: 30px; box-shadow: 0 8px 24px rgba(220,53,69,0.1); }
+        h1 { color: #9b2c2c; }
+        p { color: #4a5568; margin-bottom: 25px; }
+        button { width: 100%; padding: 15px; background: #e53e3e; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #c53030; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Êtes-vous fait l'un pour l'autre ?</h1>
+        <p>Découvrez votre profil amoureux et la manière dont vous gérez votre relation en 5 questions psychologiques.</p>
+        <button onclick="commencer()">Commencer le Test</button>
+    </div>
+    <script>
+        function commencer() {
+            localStorage.setItem('scoreQuiz', '0'); // Remet le score à zéro
+            window.location.href = 'q1.html'; // Envoie vers la question 1
+        }
+    </script>
+</body>
+</html>

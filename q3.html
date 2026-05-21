@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 3</title>
+    <style>
+        body { font-family: sans-serif; background-color: #fff5f5; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .container { background: white; max-width: 500px; width: 100%; border-radius: 12px; padding: 30px; box-shadow: 0 8px 24px rgba(220,53,69,0.1); text-align: center; }
+        .btn-rep { display: block; width: 100%; padding: 15px; margin: 10px 0; background: #fff5f5; border: 2px solid #fed7d7; border-radius: 8px; cursor: pointer; text-align: left; font-size: 16px; }
+        .btn-rep.selected { background: #e53e3e; color: white; border-color: #c53030; }
+        .btn-next { display: none; width: 100%; padding: 15px; background: #e53e3e; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        .ad-banner { width: 100%; max-width: 500px; height: 60px; background: #edf2f7; display: flex; justify-content: center; align-items: center; border: 1px dashed #cbd5e0; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="ad-banner"><p><i>[Pub AdSense]</i></p></div>
+    <div class="container">
+        <h2>Question 3/5</h2>
+        <h3>Un message arrive à 23h et fait sourire votre partenaire :</h3>
+        <button class="btn-rep" onclick="choisir(this, 3)">Aucun souci, j'ai totalement confiance</button>
+        <button class="btn-rep" onclick="choisir(this, 2)">Je lui demande curieusement ce qui le fait rire</button>
+        <button class="btn-rep" onclick="choisir(this, 1)">J'essaie de lire discrètement</button>
+        <button class="btn-rep" onclick="choisir(this, 0)">Je me fâche et exige de voir</button>
+        <button id="next" class="btn-next" onclick="window.location.href='q4.html'">Suivant</button>
+    </div>
+    <script>
+        function choisir(bouton, points) {
+            document.querySelectorAll('.btn-rep').forEach(btn => btn.disabled = true);
+            bouton.classList.add('selected');
+            let score = parseInt(localStorage.getItem('scoreQuiz') || '0');
+            localStorage.setItem('scoreQuiz', score + points);
+            document.getElementById('next').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
